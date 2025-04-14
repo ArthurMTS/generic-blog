@@ -21,10 +21,17 @@ public class RestExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     private ResponseEntity<String> argumentNotValid(MethodArgumentNotValidException e) {
-//        var message = e.getMessage();
-//        Pattern pattern = Pattern.compile("\\[+\\w+]", Pattern.CASE_INSENSITIVE);
-//        Matcher matcher = pattern.matcher(message);
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        StringBuilder message = new StringBuilder();
+        Pattern pattern = Pattern.compile("(?<=default message \\[)[^]]*(?=])");
+        Matcher matcher = pattern.matcher(e.getMessage());
+        while(matcher.find()) {
+            var start = matcher.start();
+            var end = matcher.end();
+            message.append(e.getMessage(), start, end);
+            message.append(" ");
+        }
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(message.toString());
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
