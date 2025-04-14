@@ -4,9 +4,10 @@ import com.example.blog.DTOs.PostDTO;
 import com.example.blog.models.PostModel;
 import com.example.blog.repositories.PostRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -14,8 +15,8 @@ public class PostService {
     @Autowired
     PostRepository repository;
 
-    public List<PostModel> getAllPosts() {
-        return repository.findAll();
+    public Page<PostModel> getAllPosts(Pageable page) {
+        return repository.findAll(page);
     }
 
     public PostModel getOnePost(UUID id) {
