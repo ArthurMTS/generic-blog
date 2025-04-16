@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { PostList } from "@/views";
+import { Feed } from "@/views";
 
 export function Router() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" Component={PostList} />
+        <Route path="/" Component={Feed} />
       </Routes>
     </BrowserRouter>
   );

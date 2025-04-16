@@ -1,3 +1,3 @@
-import { PostList } from "./PostList/PostList";
+import { Feed } from "./Feed/Feed";
 
-export { PostList };
+export { Feed };
