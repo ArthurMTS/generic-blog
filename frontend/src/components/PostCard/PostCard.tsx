@@ -4,7 +4,7 @@ export function PostCard() {
   return (
     <li className="w-80 border bg-slate-900 cursor-pointer rounded-lg p-5 border-slate-500 hover:border-slate-400">
       <strong className="text-white text-xl">Why use java for backend</strong>
-      <ul className="flex items-center gap-1 mt-2">
+      <ul className="flex flex-wrap items-center gap-1 mt-2">
         <li className="text-slate-100 bg-indigo-500 px-1 rounded">Java</li>
         <li className="text-slate-100 bg-indigo-500 px-1 rounded">Backend</li>
         <li className="text-slate-100 bg-indigo-500 px-1 rounded">Advice</li>
