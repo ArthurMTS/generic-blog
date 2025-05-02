@@ -1,4 +1,4 @@
-import React, { MouseEvent } from "react";
+import React, { MouseEvent, useEffect } from "react";
 
 import CloseIcon from "@/assets/x.svg";
 
@@ -18,6 +18,18 @@ export function PopUpWrapper({
   const onPopUpClick = (e: MouseEvent) => {
     e.stopPropagation();
   };
+
+  useEffect(() => {
+    const handleScrollInBody = () => {
+      const body = document.querySelector("body");
+
+      open
+        ? body?.classList.add("no-scroll")
+        : body?.classList.remove("no-scroll");
+    };
+
+    handleScrollInBody();
+  }, [open]);
 
   return (
     <section
