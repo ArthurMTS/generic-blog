@@ -1,4 +1,4 @@
-import React from "react";
+import React, { MouseEvent } from "react";
 
 import CloseIcon from "@/assets/x.svg";
 
@@ -15,6 +15,10 @@ export function PopUpWrapper({
   children,
   className,
 }: PopUpWrapperProps) {
+  const onPopUpClick = (e: MouseEvent) => {
+    e.stopPropagation();
+  };
+
   return (
     <section
       className={`bg-transparent w-full h-full fixed top-0 left-0 items-center justify-center cursor-pointer ${
@@ -22,7 +26,10 @@ export function PopUpWrapper({
       }`}
       onClick={closePopUp}
     >
-      <div className={`bg-slate-900 w-4/5 h-9/10 relative rounded-xl px-10 border-1 border-slate-400 cursor-default py-5 flex gap-2 ${className}`}>
+      <div
+        className={`bg-slate-900 w-4/5 h-9/10 relative rounded-xl px-10 border-1 border-slate-400 cursor-default py-5 flex gap-2 z-10 ${className}`}
+        onClick={onPopUpClick}
+      >
         {children}
 
         <button
